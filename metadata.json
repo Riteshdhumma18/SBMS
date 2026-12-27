@@ -1,0 +1,6 @@
+{
+  "name": "VyaparOS",
+  "description": "AI-powered Business Management and ERP platform for Indian SMBs combining GST billing, inventory, accounting, and business intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,689 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated workspace user profile, contact metadata, and active business pointer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "designation": { "type": "string" },
+        "activeBusinessId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Top-level isolated Indian SMB business entity with onboarding, location, tax, and branding details.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "legalName": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["RETAIL", "WHOLESALE", "MANUFACTURING", "DISTRIBUTION", "SERVICES", "OTHER"] },
+        "businessCategory": { "type": "string" },
+        "address": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "stateName": { "type": "string" },
+        "city": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "gstRegistered": { "type": "boolean" },
+        "gstin": { "type": "string" },
+        "pan": { "type": "string" },
+        "logoBase64": { "type": "string" },
+        "invoicePrefix": { "type": "string" },
+        "financialYearStartMonth": { "type": "integer" },
+        "currencyCode": { "type": "string" },
+        "compositionScheme": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "ownerName", "memberUids", "name", "businessType", "businessCategory",
+        "address", "stateCode", "stateName", "city", "pinCode", "contactNumber", "email",
+        "gstRegistered", "invoicePrefix", "financialYearStartMonth", "currencyCode",
+        "compositionScheme", "createdAt", "updatedAt"
+      ]
+    },
+    "BusinessMembership": {
+      "title": "BusinessMembership",
+      "description": "Role-based access control membership record binding a user UID to a business with one of 6 RBAC roles.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "MANAGER", "ACCOUNTANT", "SALESPERSON", "INVENTORY_MANAGER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INVITED", "SUSPENDED"] },
+        "invitedByUid": { "type": "string" },
+        "assignedBranchIds": { "type": "array", "items": { "type": "string" } },
+        "allBranchesAccess": { "type": "boolean" },
+        "grantedPermissions": { "type": "array", "items": { "type": "string" } },
+        "permissionOverridesEnabled": { "type": "boolean" },
+        "disabledReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "userId", "memberUids", "displayName", "email", "role", "status", "invitedByUid", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Financial year, tax, and invoice prefix preferences for a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "financialYearStartMonth": { "type": "integer" },
+        "financialYearLabel": { "type": "string" },
+        "invoicePrefix": { "type": "string" },
+        "currencyCode": { "type": "string" },
+        "gstRegistered": { "type": "boolean" },
+        "compositionScheme": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "businessId", "ownerId", "memberUids", "financialYearStartMonth",
+        "financialYearLabel", "invoicePrefix", "currencyCode", "gstRegistered",
+        "compositionScheme", "createdAt", "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog SKU with HSN/SAC code, GST rate slab, pricing in paise, and stock tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "description": { "type": "string" },
+        "hsnSacCode": { "type": "string" },
+        "unit": { "type": "string" },
+        "gstRatePercent": { "type": "integer" },
+        "cessPercent": { "type": "number" },
+        "purchasePricePaise": { "type": "integer" },
+        "sellingPricePaise": { "type": "integer" },
+        "discountPercent": { "type": "number" },
+        "mrpPaise": { "type": "integer" },
+        "openingStockMillis": { "type": "integer" },
+        "stockQuantityMillis": { "type": "integer" },
+        "reorderLevelMillis": { "type": "integer" },
+        "branchStockMillis": { "type": "object" },
+        "imageBase64": { "type": "string" },
+        "expiryDateMillis": { "type": "integer" },
+        "costingMethod": { "type": "string", "enum": ["WEIGHTED_AVERAGE", "FIFO"] },
+        "fifoLots": { "type": "array", "items": { "type": "object" } },
+        "lastSoldAtMillis": { "type": "integer" },
+        "lastRestockedAtMillis": { "type": "integer" },
+        "taxInclusive": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "name", "sku", "hsnSacCode", "unit", "gstRatePercent", "cessPercent", "purchasePricePaise", "sellingPricePaise", "mrpPaise", "stockQuantityMillis", "reorderLevelMillis", "taxInclusive", "active", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier account with GSTIN, state code, and ledger balance in paise.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "BOTH"] },
+        "gstin": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "stateName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "billingAddress": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "paymentTerms": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "customerCategory": { "type": "string" },
+        "customerGroup": { "type": "string" },
+        "notes": { "type": "string" },
+        "registrationDateMillis": { "type": "integer" },
+        "creditLimitPaise": { "type": "integer" },
+        "openingBalancePaise": { "type": "integer" },
+        "currentBalancePaise": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "name", "partyType", "stateCode", "stateName", "creditLimitPaise", "openingBalancePaise", "currentBalancePaise", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "GST Tax Invoice, POS Receipt, Purchase Bill, or Credit/Debit Note header.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "invoiceNumber": { "type": "string" },
+        "invoiceType": { "type": "string", "enum": ["TAX_INVOICE", "BILL_OF_SUPPLY", "POS_RECEIPT", "PURCHASE_ORDER", "PURCHASE_BILL", "CREDIT_NOTE", "DEBIT_NOTE"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "placeOfSupplyStateCode": { "type": "string" },
+        "supplyType": { "type": "string", "enum": ["INTRA_STATE", "INTRA_UT", "INTER_STATE", "EXEMPT_ZERO"] },
+        "status": { "type": "string", "enum": ["DRAFT", "ISSUED", "PARTIALLY_PAID", "PAID", "CANCELLED"] },
+        "taxableTotalPaise": { "type": "integer" },
+        "cgstTotalPaise": { "type": "integer" },
+        "sgstTotalPaise": { "type": "integer" },
+        "utgstTotalPaise": { "type": "integer" },
+        "igstTotalPaise": { "type": "integer" },
+        "cessTotalPaise": { "type": "integer" },
+        "discountTotalPaise": { "type": "integer" },
+        "invoiceDiscountPaise": { "type": "integer" },
+        "roundOffPaise": { "type": "integer" },
+        "grandTotalPaise": { "type": "integer" },
+        "paidAmountPaise": { "type": "integer" },
+        "itemCount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD", "CREDIT"] },
+        "businessName": { "type": "string" },
+        "businessAddress": { "type": "string" },
+        "businessGstin": { "type": "string" },
+        "customerGstin": { "type": "string" },
+        "originalInvoiceId": { "type": "string" },
+        "originalInvoiceNumber": { "type": "string" },
+        "supplierInvoiceNumber": { "type": "string" },
+        "purchaseOrderId": { "type": "string" },
+        "purchaseOrderNumber": { "type": "string" },
+        "paymentTerms": { "type": "string" },
+        "dueDateMillis": { "type": "integer" },
+        "itcEligible": { "type": "boolean" },
+        "itcCgstPaise": { "type": "integer" },
+        "itcSgstPaise": { "type": "integer" },
+        "itcUtgstPaise": { "type": "integer" },
+        "itcIgstPaise": { "type": "integer" },
+        "itcCessPaise": { "type": "integer" },
+        "idempotencyKey": { "type": "string" },
+        "taxEngineVersion": { "type": "string" },
+        "financialYearCode": { "type": "string" },
+        "invoiceDateMillis": { "type": "integer" },
+        "lineItems": { "type": "array", "items": { "type": "object" } },
+        "notes": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "invoiceNumber", "invoiceType", "partyId", "partyName", "placeOfSupplyStateCode", "supplyType", "status", "taxableTotalPaise", "cgstTotalPaise", "sgstTotalPaise", "igstTotalPaise", "cessTotalPaise", "grandTotalPaise", "paidAmountPaise", "itemCount", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense with separated GST input tax credit, receipt thumbnail, OCR audit flag, and immutable reversal status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "expenseNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "ELECTRICITY", "SALARIES", "TRANSPORTATION", "MARKETING", "PACKAGING", "MAINTENANCE", "INTERNET", "INSURANCE", "BANK_CHARGES", "UTILITIES", "LOGISTICS", "TAXES", "MISCELLANEOUS", "OTHER", "CUSTOM"] },
+        "customCategoryName": { "type": "string" },
+        "amountPaise": { "type": "integer" },
+        "gstInputCreditPaise": { "type": "integer" },
+        "gstRatePercent": { "type": "integer" },
+        "cgstPaise": { "type": "integer" },
+        "sgstPaise": { "type": "integer" },
+        "igstPaise": { "type": "integer" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD", "CREDIT"] },
+        "vendorName": { "type": "string" },
+        "vendorGstin": { "type": "string" },
+        "vendorInvoiceNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "receiptImageBase64": { "type": "string" },
+        "receiptExtractedByOcr": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["POSTED", "REVERSED"] },
+        "journalEntryId": { "type": "string" },
+        "reversedAtMillis": { "type": "integer" },
+        "reversalReason": { "type": "string" },
+        "expenseDateMillis": { "type": "integer" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "title", "category", "amountPaise", "gstInputCreditPaise", "paymentMode", "createdAt", "updatedAt"]
+    },
+    "CustomExpenseCategory": {
+      "title": "CustomExpenseCategory",
+      "description": "User-defined operating expense category linked to a Chart of Accounts expense code.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "accountCode": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "name", "accountCode", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Immutable double-entry accounting journal enforcing exact debit == credit equality and reversal-only corrections.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "entryNumber": { "type": "string" },
+        "entryDateMillis": { "type": "integer" },
+        "referenceType": { "type": "string", "enum": ["INVOICE", "PURCHASE", "EXPENSE", "PAYMENT", "MANUAL"] },
+        "referenceId": { "type": "string" },
+        "narration": { "type": "string" },
+        "status": { "type": "string", "enum": ["POSTED", "REVERSED"] },
+        "reversalOfEntryId": { "type": "string" },
+        "reversedByEntryId": { "type": "string" },
+        "reversalReason": { "type": "string" },
+        "totalDebitPaise": { "type": "integer" },
+        "totalCreditPaise": { "type": "integer" },
+        "lines": { "type": "array", "items": { "type": "object" } },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "entryNumber", "entryDateMillis", "referenceType", "narration", "status", "totalDebitPaise", "totalCreditPaise", "lines", "actorUid", "actorName", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Double-entry accounting journal posting in paise.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "accountCode": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["ASSET", "LIABILITY", "EQUITY", "INCOME", "EXPENSE"] },
+        "debitPaise": { "type": "integer" },
+        "creditPaise": { "type": "integer" },
+        "referenceType": { "type": "string", "enum": ["INVOICE", "PURCHASE", "EXPENSE", "PAYMENT", "MANUAL"] },
+        "referenceId": { "type": "string" },
+        "narration": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "accountCode", "accountName", "accountType", "debitPaise", "creditPaise", "referenceType", "narration", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Staff member record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "MANAGER", "CASHIER", "ACCOUNTANT", "INVENTORY_STAFF"] },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "monthlySalaryPaise": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "linkedUserId": { "type": "string" },
+        "assignedBranchId": { "type": "string" },
+        "assignedBranchName": { "type": "string" },
+        "assignedBranchIds": { "type": "array", "items": { "type": "string" } },
+        "allBranchesAccess": { "type": "boolean" },
+        "grantedPermissions": { "type": "array", "items": { "type": "string" } },
+        "permissionOverridesEnabled": { "type": "boolean" },
+        "inviteStatus": { "type": "string", "enum": ["ACTIVE", "INVITED", "DISABLED"] },
+        "inviteToken": { "type": "string" },
+        "invitedByUid": { "type": "string" },
+        "lastActiveAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "fullName", "role", "monthlySalaryPaise", "active", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable inventory audit trail entry with costing and branch metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "movementType": { "type": "string", "enum": ["OPENING_STOCK", "STOCK_IN", "STOCK_OUT", "STOCK_ADJUSTMENT", "PURCHASE", "SALE", "SALES_RETURN", "PURCHASE_RETURN", "TRANSFER_IN", "TRANSFER_OUT"] },
+        "quantityDeltaMillis": { "type": "integer" },
+        "previousStockMillis": { "type": "integer" },
+        "newStockMillis": { "type": "integer" },
+        "unitCostPaise": { "type": "integer" },
+        "weightedAvgCostAfterPaise": { "type": "integer" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "counterpartyBranchId": { "type": "string" },
+        "counterpartyBranchName": { "type": "string" },
+        "referenceType": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "notes": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "movementDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "productId", "productName", "sku", "movementType", "quantityDeltaMillis", "previousStockMillis", "newStockMillis", "unitCostPaise", "weightedAvgCostAfterPaise", "branchId", "branchName", "referenceType", "actorUid", "movementDateMillis", "createdAt", "updatedAt"]
+    },
+    "BranchLocation": {
+      "title": "BranchLocation",
+      "description": "Business branch or warehouse for multi-location stock allocation and transfers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "phone": { "type": "string" },
+        "managerEmployeeId": { "type": "string" },
+        "managerName": { "type": "string" },
+        "isPrimary": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "name", "code", "isPrimary", "active", "createdAt", "updatedAt"]
+    },
+    "StockLock": {
+      "title": "StockLock",
+      "description": "Transactional idempotency guard ensuring completed sales/purchases/returns cannot apply stock changes twice.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "actorUid": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "movementType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "memberUids", "actorUid", "referenceId", "movementType", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Immutable payment collection or payout transaction linked to a finalized invoice.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "invoiceType": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "direction": { "type": "string", "enum": ["INFLOW", "OUTFLOW"] },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD"] },
+        "amountPaise": { "type": "integer" },
+        "referenceNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "paymentDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "invoiceId", "invoiceNumber", "invoiceType", "partyId", "partyName", "direction", "paymentMode", "amountPaise", "actorUid", "paymentDateMillis", "createdAt", "updatedAt"]
+    },
+    "InvoiceAuditLog": {
+      "title": "InvoiceAuditLog",
+      "description": "Immutable audit trail for invoice creation, edits on drafts, finalization, payments, returns, and cancellations.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "action": { "type": "string", "enum": ["CREATED_DRAFT", "UPDATED_DRAFT", "FINALIZED", "PAYMENT_RECORDED", "RETURN_ISSUED", "CANCELLED", "PO_CREATED", "PO_CONVERTED", "PURCHASE_FINALIZED", "PURCHASE_RETURN_ISSUED", "SUPPLIER_PAYMENT_RECORDED"] },
+        "summary": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "eventDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "invoiceId", "invoiceNumber", "action", "summary", "actorUid", "actorName", "eventDateMillis", "createdAt", "updatedAt"]
+    },
+    "InvoiceCounter": {
+      "title": "InvoiceCounter",
+      "description": "Monotonic atomic counter for sequential financial-year invoice numbering.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "prefix": { "type": "string" },
+        "financialYearCode": { "type": "string" },
+        "nextSeq": { "type": "integer" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "memberUids", "prefix", "financialYearCode", "nextSeq", "updatedByUid", "updatedAt"]
+    },
+    "InputTaxCreditRecord": {
+      "title": "InputTaxCreditRecord",
+      "description": "Separate immutable Input Tax Credit (ITC) record for finalized purchase bills and debit note reversals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "supplierInvoiceNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "supplierGstin": { "type": "string" },
+        "recordType": { "type": "string", "enum": ["PURCHASE_ITC", "DEBIT_NOTE_REVERSAL", "INELIGIBLE"] },
+        "supplyType": { "type": "string", "enum": ["INTRA_STATE", "INTRA_UT", "INTER_STATE", "EXEMPT_ZERO"] },
+        "taxableValuePaise": { "type": "integer" },
+        "cgstPaise": { "type": "integer" },
+        "sgstPaise": { "type": "integer" },
+        "utgstPaise": { "type": "integer" },
+        "igstPaise": { "type": "integer" },
+        "cessPaise": { "type": "integer" },
+        "totalItcPaise": { "type": "integer" },
+        "itcEligible": { "type": "boolean" },
+        "financialYearCode": { "type": "string" },
+        "invoiceDateMillis": { "type": "integer" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "invoiceId", "invoiceNumber", "supplierId", "supplierName", "recordType", "supplyType", "taxableValuePaise", "cgstPaise", "sgstPaise", "utgstPaise", "igstPaise", "cessPaise", "totalItcPaise", "itcEligible", "invoiceDateMillis", "actorUid", "createdAt", "updatedAt"]
+    },
+    "CustomerNote": {
+      "title": "CustomerNote",
+      "description": "Immutable timestamped CRM interaction note scoped to a business and customer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["GENERAL", "FOLLOW_UP", "CALL", "PAYMENT", "PREFERENCE"] },
+        "content": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "noteDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "customerId", "customerName", "noteType", "content", "actorUid", "actorName", "noteDateMillis", "createdAt", "updatedAt"]
+    },
+    "EmployeeActivityLog": {
+      "title": "EmployeeActivityLog",
+      "description": "Immutable audit trail record for employee management, permission changes, branch updates, and stock transfers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "targetEmployeeId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "action": { "type": "string" },
+        "category": { "type": "string", "enum": ["EMPLOYEE", "PERMISSION", "BRANCH", "TRANSFER", "SECURITY"] },
+        "summary": { "type": "string" },
+        "eventDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "actorUid", "actorName", "actorRole", "action", "category", "summary", "eventDateMillis", "createdAt", "updatedAt"]
+    },
+    "StockTransferRecord": {
+      "title": "StockTransferRecord",
+      "description": "Inter-branch stock transfer audit document paired atomically with TRANSFER_OUT and TRANSFER_IN stock movements.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "transferNumber": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "unit": { "type": "string" },
+        "sourceBranchId": { "type": "string" },
+        "sourceBranchName": { "type": "string" },
+        "targetBranchId": { "type": "string" },
+        "targetBranchName": { "type": "string" },
+        "quantityMillis": { "type": "integer" },
+        "unitCostPaise": { "type": "integer" },
+        "totalValuePaise": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "IN_TRANSIT", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "requestedByUid": { "type": "string" },
+        "requestedByName": { "type": "string" },
+        "transferDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "memberUids", "transferNumber", "productId", "productName", "sku", "unit", "sourceBranchId", "sourceBranchName", "targetBranchId", "targetBranchName", "quantityMillis", "unitCostPaise", "totalValuePaise", "status", "requestedByUid", "requestedByName", "transferDateMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profile."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Top-level isolated business workspaces indexed by memberUids."
+    },
+    "/businesses/{businessId}/memberships/{memberUid}": {
+      "schema": { "$ref": "#/entities/BusinessMembership" },
+      "description": "RBAC membership documents controlling access per business."
+    },
+    "/businesses/{businessId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Business settings such as financial year preferences and invoice prefix."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Business-scoped product & inventory catalog."
+    },
+    "/businesses/{businessId}/stock_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable business-scoped stock movement audit log."
+    },
+    "/businesses/{businessId}/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/BranchLocation" },
+      "description": "Business-scoped branches and warehouses."
+    },
+    "/businesses/{businessId}/stock_locks/{lockId}": {
+      "schema": { "$ref": "#/entities/StockLock" },
+      "description": "Transactional idempotency locks for inventory deductions/restorations."
+    },
+    "/businesses/{businessId}/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Business-scoped customers and suppliers."
+    },
+    "/businesses/{businessId}/customer_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CustomerNote" },
+      "description": "Immutable business-scoped CRM interaction notes linked to customers."
+    },
+    "/businesses/{businessId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Business-scoped GST invoices, POS receipts, and purchase bills."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business-scoped operating expenses (no deletes; reversals only)."
+    },
+    "/businesses/{businessId}/expense_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CustomExpenseCategory" },
+      "description": "Business-scoped custom expense categories mapped to Chart of Accounts codes."
+    },
+    "/businesses/{businessId}/journal_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Immutable double-entry accounting journal entries enforcing Dr == Cr."
+    },
+    "/businesses/{businessId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Legacy business-scoped ledger entries."
+    },
+    "/businesses/{businessId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Business-scoped employees."
+    },
+    "/businesses/{businessId}/payment_transactions/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Immutable business-scoped payment collection and payout records."
+    },
+    "/businesses/{businessId}/invoice_audit_logs/{auditId}": {
+      "schema": { "$ref": "#/entities/InvoiceAuditLog" },
+      "description": "Immutable invoice lifecycle audit logs."
+    },
+    "/businesses/{businessId}/invoice_counters/{counterId}": {
+      "schema": { "$ref": "#/entities/InvoiceCounter" },
+      "description": "Monotonic financial-year invoice sequence counters."
+    },
+    "/businesses/{businessId}/input_tax_records/{recordId}": {
+      "schema": { "$ref": "#/entities/InputTaxCreditRecord" },
+      "description": "Separate immutable Input Tax Credit (ITC) ledger for purchases and debit note reversals."
+    },
+    "/businesses/{businessId}/employee_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/EmployeeActivityLog" },
+      "description": "Immutable audit trail for employee accounts, permissions, branches, and transfers."
+    },
+    "/businesses/{businessId}/stock_transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/StockTransferRecord" },
+      "description": "Inter-branch stock transfer audit records (no deletes)."
+    }
+  }
+}
